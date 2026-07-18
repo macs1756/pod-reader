@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pods Reader</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="page">
+      <header class="header">
+        <p class="brand">Pods Reader</p>
+        <h1>Список подів</h1>
+        <p class="subtitle">Елементи зі змінної <code>pods</code></p>
+      </header>
+
+      <main>
+        {{if .}}
+        <ul class="pods-list" aria-label="Список подів">
+          {{range .}}
+          <li class="pod-item">
+            <span class="pod-status {{.StatusClass}}" aria-hidden="true"></span>
+            <div class="pod-info">
+              <div class="pod-name">{{.Name}}</div>
+              <div class="pod-meta">{{.Namespace}}</div>
+            </div>
+            <span class="pod-badge {{.StatusClass}}">{{.Status}}</span>
+          </li>
+          {{end}}
+        </ul>
+        {{else}}
+        <p class="empty-state">Список порожній</p>
+        {{end}}
+      </main>
+    </div>
+  </body>
+</html>

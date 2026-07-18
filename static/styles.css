@@ -1,0 +1,196 @@
+:root {
+  --bg-top: #1a2332;
+  --bg-bottom: #0d1219;
+  --surface: rgba(255, 255, 255, 0.04);
+  --border: rgba(255, 255, 255, 0.08);
+  --text: #e8edf4;
+  --muted: #8b9bb0;
+  --accent: #3dd6c3;
+  --accent-dim: rgba(61, 214, 195, 0.15);
+  --running: #3dd6c3;
+  --pending: #e8b84a;
+  --failed: #e85a6b;
+  --radius: 10px;
+  --font: "DM Sans", sans-serif;
+  --mono: "JetBrains Mono", monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  font-family: var(--font);
+  color: var(--text);
+  background:
+    radial-gradient(ellipse 80% 50% at 20% -10%, rgba(61, 214, 195, 0.12), transparent),
+    radial-gradient(ellipse 60% 40% at 90% 10%, rgba(90, 140, 220, 0.1), transparent),
+    linear-gradient(165deg, var(--bg-top), var(--bg-bottom));
+  line-height: 1.5;
+}
+
+.page {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 4rem;
+}
+
+.header {
+  margin-bottom: 2.5rem;
+  animation: fade-up 0.5s ease both;
+}
+
+.brand {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.75rem;
+}
+
+.header h1 {
+  font-size: clamp(1.75rem, 4vw, 2.25rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.4rem;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.subtitle code {
+  font-family: var(--mono);
+  font-size: 0.85em;
+  color: var(--accent);
+  background: var(--accent-dim);
+  padding: 0.15em 0.4em;
+  border-radius: 4px;
+}
+
+.pods-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.pod-item {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.15rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  backdrop-filter: blur(8px);
+  animation: fade-up 0.45s ease both;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.pod-item:hover {
+  border-color: rgba(61, 214, 195, 0.35);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.pod-item:nth-child(1) { animation-delay: 0.05s; }
+.pod-item:nth-child(2) { animation-delay: 0.1s; }
+.pod-item:nth-child(3) { animation-delay: 0.15s; }
+.pod-item:nth-child(4) { animation-delay: 0.2s; }
+.pod-item:nth-child(5) { animation-delay: 0.25s; }
+.pod-item:nth-child(6) { animation-delay: 0.3s; }
+
+.pod-status {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.pod-status.running { background: var(--running); box-shadow: 0 0 8px var(--running); }
+.pod-status.pending { background: var(--pending); box-shadow: 0 0 8px var(--pending); }
+.pod-status.failed  { background: var(--failed);  box-shadow: 0 0 8px var(--failed); }
+
+.pod-info {
+  min-width: 0;
+}
+
+.pod-name {
+  font-weight: 600;
+  font-size: 0.95rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pod-meta {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin-top: 0.15rem;
+}
+
+.pod-badge {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.3em 0.65em;
+  border-radius: 4px;
+  background: var(--accent-dim);
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.pod-badge.pending {
+  background: rgba(232, 184, 74, 0.15);
+  color: var(--pending);
+}
+
+.pod-badge.failed {
+  background: rgba(232, 90, 107, 0.15);
+  color: var(--failed);
+}
+
+.empty-state {
+  text-align: center;
+  color: var(--muted);
+  padding: 3rem 1rem;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 480px) {
+  .page {
+    padding: 2rem 1rem 3rem;
+  }
+
+  .pod-item {
+    grid-template-columns: auto 1fr;
+    gap: 0.75rem;
+  }
+
+  .pod-badge {
+    grid-column: 2;
+    justify-self: start;
+  }
+}

@@ -1,0 +1,4 @@
+головна ціль: лінкування через service account до Kubernetes API
+
+k8s маніфести і документація: k8s/README.md
+образ: macs1756/pods-reader
